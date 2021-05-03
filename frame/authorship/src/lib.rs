@@ -21,15 +21,14 @@
 
 #![cfg_attr(not(feature = "std"), no_std)]
 
-use sp_std::{result, prelude::*};
-use sp_std::collections::btree_set::BTreeSet;
-use frame_support::{decl_module, decl_storage, decl_error, dispatch, ensure};
-use frame_support::traits::{FindAuthor, VerifySeal, Get};
+use sp_std::{result, prelude::*, collections::btree_set::BTreeSet};
+use frame_support::{
+	dispatch, traits::{FindAuthor, VerifySeal, Get},
+	inherent::{InherentData, ProvideInherent, InherentIdentifier},
+};
 use codec::{Encode, Decode};
 use frame_system::ensure_none;
 use sp_runtime::traits::{Header as HeaderT, One, Zero};
-use frame_support::weights::{Weight, DispatchClass};
-use sp_inherents::{InherentIdentifier, ProvideInherent, InherentData};
 use sp_authorship::{INHERENT_IDENTIFIER, UnclesInherentData, InherentError};
 
 const MAX_UNCLES: usize = 10;
@@ -276,9 +275,8 @@ impl<T: Config> Module<T> {
 		uncle: &T::Header,
 		existing_uncles: I,
 		accumulator: &mut <T::FilterUncle as FilterUncle<T::Header, T::AccountId>>::Accumulator,
-	) -> Result<Option<T::AccountId>, dispatch::DispatchError>
-	{
-		let now = <frame_system::Module<T>>::block_number();
+	) -> Result<Option<T::AccountId>, dispatch::DispatchError> {
+		let now = <frame_system::Pallet<T>>::block_number();
 
 		let (minimum_height, maximum_height) = {
 			let uncle_generations = T::UncleGenerations::get();
