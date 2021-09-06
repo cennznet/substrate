@@ -311,7 +311,7 @@ impl<Block: BlockT> CanAuthorWith<Block> for NeverCanAuthor {
 /// A type from which a slot duration can be obtained.
 pub trait SlotData {
 	/// Gets the slot duration.
-	fn slot_duration(&self) -> sp_std::time::Duration;
+	fn slot_duration(&self) -> core::time::Duration;
 
 	/// The static slot key
 	const SLOT_KEY: &'static [u8];
