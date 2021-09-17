@@ -27,7 +27,7 @@ use sp_runtime::{
 	ConsensusEngineId, DispatchResult, DispatchError,
 	traits::{
 	MaybeSerializeDeserialize, AtLeast32Bit, Saturating, TrailingZeroInput, Bounded, Zero,
-	BadOrigin, AtLeast32BitUnsigned, Convert, UniqueSaturatedFrom, UniqueSaturatedInto,
+	BadOrigin, Block as BlockT, AtLeast32BitUnsigned, Convert, UniqueSaturatedFrom, UniqueSaturatedInto,
 	SaturatedConversion, StoredMapError,
 	},
 };

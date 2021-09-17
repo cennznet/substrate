@@ -465,18 +465,11 @@ pub fn new_client<E, Block, RA>(
 			bad_blocks,
 			execution_extensions,
 			prometheus_registry,
+			telemetry,
 			config,
 		)?,
 		backend,
-		executor,
-		genesis_storage,
-		fork_blocks,
-		bad_blocks,
-		execution_extensions,
-		prometheus_registry,
-		telemetry,
-		config,
-	)?)
+	))
 }
 
 /// Parameters to pass into `build`.
