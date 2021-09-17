@@ -4077,7 +4077,6 @@ dependencies = [
  "frame-benchmarking",
  "frame-support",
  "frame-system",
- "futures 0.3.13",
  "node-primitives",
  "node-runtime",
  "node-testing",
@@ -6977,7 +6976,6 @@ dependencies = [
 name = "sc-consensus"
 version = "0.9.0"
 dependencies = [
- "parking_lot 0.11.1",
  "sc-client-api",
  "sp-blockchain",
  "sp-consensus",
@@ -6988,7 +6986,6 @@ dependencies = [
 name = "sc-consensus-aura"
 version = "0.9.0"
 dependencies = [
- "async-trait",
  "derive_more",
  "futures 0.3.12",
  "futures-timer 3.0.2",
@@ -7030,7 +7027,6 @@ dependencies = [
 name = "sc-consensus-babe"
 version = "0.9.0"
 dependencies = [
- "async-trait",
  "derive_more",
  "fork-tree",
  "futures 0.3.12",
@@ -7116,9 +7112,9 @@ name = "sc-consensus-epochs"
 version = "0.9.0"
 dependencies = [
  "fork-tree",
- "parity-scale-codec 2.0.1",
+ "parity-scale-codec",
+ "parking_lot 0.11.1",
  "sc-client-api",
- "sc-consensus",
  "sp-blockchain",
  "sp-runtime",
 ]
@@ -7128,7 +7124,6 @@ name = "sc-consensus-manual-seal"
 version = "0.9.0"
 dependencies = [
  "assert_matches",
- "async-trait",
  "derive_more",
  "futures 0.3.12",
  "jsonrpc-core",
@@ -7166,7 +7161,6 @@ dependencies = [
 name = "sc-consensus-pow"
 version = "0.9.0"
 dependencies = [
- "async-trait",
  "derive_more",
  "futures 0.3.12",
  "futures-timer 3.0.2",
@@ -7318,7 +7312,6 @@ name = "sc-finality-grandpa"
 version = "0.9.0"
 dependencies = [
  "assert_matches",
- "async-trait",
  "derive_more",
  "dyn-clone",
  "finality-grandpa",
@@ -7556,8 +7549,7 @@ name = "sc-network-test"
 version = "0.8.0"
 dependencies = [
  "async-std",
- "async-trait",
- "futures 0.3.13",
+ "futures 0.3.12",
  "futures-timer 3.0.2",
  "libp2p",
  "log",
@@ -7736,7 +7728,6 @@ name = "sc-service"
 version = "0.9.0"
 dependencies = [
  "async-std",
- "async-trait",
  "directories",
  "exit-future",
  "futures 0.1.30",
@@ -8542,8 +8533,7 @@ dependencies = [
 name = "sp-consensus"
 version = "0.9.0"
 dependencies = [
- "async-trait",
- "futures 0.3.13",
+ "futures 0.3.12",
  "futures-timer 3.0.2",
  "libp2p",
  "log",
@@ -9370,9 +9360,8 @@ dependencies = [
 name = "substrate-test-client"
 version = "2.0.1"
 dependencies = [
- "async-trait",
- "futures 0.1.31",
- "futures 0.3.13",
+ "futures 0.1.30",
+ "futures 0.3.12",
  "hash-db",
  "hex",
  "parity-scale-codec",
@@ -9402,7 +9391,6 @@ dependencies = [
  "frame-support",
  "frame-system",
  "frame-system-rpc-runtime-api",
- "futures 0.3.13",
  "log",
  "memory-db",
  "pallet-babe",
