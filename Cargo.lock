@@ -3528,7 +3528,7 @@ dependencies = [
  "log",
  "quicksink",
  "rw-stream-sink",
- "soketto",
+ "soketto 0.4.2",
  "url 2.2.1",
  "webpki-roots",
 ]
@@ -4143,7 +4143,7 @@ dependencies = [
  "sc-transaction-pool",
  "serde",
  "serde_json",
- "soketto",
+ "soketto 0.6.0",
  "sp-authority-discovery",
  "sp-authorship",
  "sp-consensus",
@@ -8496,6 +8496,21 @@ dependencies = [
  "httparse",
  "log",
  "rand 0.7.3",
+ "sha-1 0.9.4",
+]
+
+[[package]]
+name = "soketto"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a74e48087dbeed4833785c2f3352b59140095dc192dce966a3bfc155020a439f"
+dependencies = [
+ "base64 0.13.0",
+ "bytes 1.0.1",
+ "futures 0.3.13",
+ "httparse",
+ "log",
+ "rand 0.8.3",
  "sha-1 0.9.4",
 ]
 
