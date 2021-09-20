@@ -38,7 +38,7 @@ sc-service = { version = "0.9.0", default-features = false, path = "../service" 
 sc-telemetry = { version = "3.0.0", path = "../telemetry" }
 sp-keyring = { version = "3.0.0", path = "../../primitives/keyring" }
 names = "0.11.0"
-structopt = "0.3.8"
+structopt = "0.3.23"
 sc-tracing = { version = "3.0.0", path = "../tracing" }
 chrono = "0.4.10"
 serde = "1.0.111"
