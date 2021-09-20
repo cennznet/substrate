@@ -99,12 +99,12 @@ pub fn config_endowed(
 		}),
 		pallet_contracts: Some(ContractsConfig {
 			current_schedule: Default::default(),
-		},
-		pallet_babe: BabeConfig {
+		}),
+		pallet_babe: Some(BabeConfig {
 			authorities: vec![],
 			epoch_config: Some(BABE_GENESIS_EPOCH_CONFIG),
-		},
-		pallet_grandpa: GrandpaConfig {
+		}),
+		pallet_grandpa: Some(GrandpaConfig {
 			authorities: vec![],
 		}),
 		pallet_im_online: Some(Default::default()),

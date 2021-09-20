@@ -26,7 +26,6 @@ use sp_state_machine::StateMachine;
 use sp_externalities::Extensions;
 use sc_service::{Configuration, NativeExecutionDispatch};
 use sp_runtime::traits::{Block as BlockT, Header as HeaderT, NumberFor};
-use sp_core::offchain::{OffchainWorkerExt, testing::TestOffchainExt};
 use sp_keystore::{
 	SyncCryptoStorePtr, KeystoreExt,
 	testing::KeyStore,
@@ -72,8 +71,6 @@ impl BenchmarkCmd {
 
 		let mut extensions = Extensions::default();
 		extensions.register(KeystoreExt(Arc::new(KeyStore::new()) as SyncCryptoStorePtr));
-		let (offchain, _) = TestOffchainExt::new();
-		extensions.register(OffchainWorkerExt::new(offchain));
 
 		let result = StateMachine::<_, _, NumberFor<BB>, _>::new(
 			&state,

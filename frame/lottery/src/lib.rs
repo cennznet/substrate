@@ -446,7 +446,7 @@ impl<T: Config> Module<T> {
 	// You should call this function with different seed values until the random
 	// number lies within `u32::MAX - u32::MAX % n`.
 	fn generate_random_number(seed: u32) -> u32 {
-		let (random_seed, _) = T::Randomness::random(&(T::PalletId::get(), seed).encode());
+		let random_seed = T::Randomness::random(&(T::PalletId::get(), seed).encode());
 		let random_number = <u32>::decode(&mut random_seed.as_ref())
 			.expect("secure hashes should always be bigger than u32; qed");
 		random_number
