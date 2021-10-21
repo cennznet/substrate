@@ -43,6 +43,8 @@ pub fn duration_now() -> Duration {
 pub fn time_until_next_slot(slot_duration: Duration) -> Duration {
 	let now = duration_now().as_millis();
 
+	// HOT FIX: warp at 5x
+	let slot_duration = slot_duration / 5;
 	let next_slot = (now + slot_duration.as_millis()) / slot_duration.as_millis();
 	let remaining_millis = next_slot * slot_duration.as_millis() - now;
 	Duration::from_millis(remaining_millis as u64)
