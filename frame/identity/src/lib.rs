@@ -86,7 +86,7 @@ use sp_runtime::traits::{StaticLookup, Zero, AppendZerosInput, Saturating};
 use frame_support::{
 	decl_module, decl_event, decl_storage, ensure, decl_error,
 	dispatch::DispatchResultWithPostInfo,
-	traits::{Currency, ReservableCurrency, OnUnbalanced, Get, BalanceStatus, EnsureOrigin},
+	traits::{Currency, ReservableCurrency, OnUnbalanced, Get, BalanceStatus, EnsureOrigin, RegistrationInfo},
 };
 use frame_system::ensure_signed;
 pub use weights::WeightInfo;
@@ -134,7 +134,19 @@ pub trait Config: frame_system::Config {
 
 	/// Weight information for extrinsics in this pallet.
 	type WeightInfo: WeightInfo;
+
+	// Information regarding the registration of an account
+	// type RegistrationInfo: RegistrationInfo;
 }
+
+
+// impl RegistrationInfo {
+// 	fn registered_accounts(who: Self::AccountId) -> u32 {
+// 		// const registration: Registration<Balance> = Self::identity(who);
+// 		//ensure!(registration.is_some(), Error<T>::NoRegistration);
+// 		12
+// 	}
+// }
 
 /// Either underlying data blob if it is at most 32 bytes, or a hash of it. If the data is greater
 /// than 32-bytes then it will be truncated when encoding.

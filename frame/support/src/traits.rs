@@ -2243,6 +2243,13 @@ pub trait ExecuteBlock<Block: BlockT> {
 	fn execute_block(block: Block);
 }
 
+pub trait RegistrationInfo {
+	type AccountId;
+	/// Registration information for an identity
+	fn registered_accounts(who: Self::AccountId) -> Self;
+}
+
+
 /// A trait which is called when the timestamp is set in the runtime.
 #[impl_trait_for_tuples::impl_for_tuples(30)]
 pub trait OnTimestampSet<Moment> {
