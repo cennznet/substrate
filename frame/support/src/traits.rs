@@ -2243,9 +2243,10 @@ pub trait ExecuteBlock<Block: BlockT> {
 	fn execute_block(block: Block);
 }
 
-pub trait RegistrationInfo<AccountId> {
+pub trait RegistrationInfo {
+	type AccountId;
 	/// Registration information for an identity
-	fn registered_accounts(who: AccountId) -> Self;
+	fn registered_accounts(who: Self::AccountId) -> u32;
 }
 
 
