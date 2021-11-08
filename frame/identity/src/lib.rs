@@ -140,13 +140,16 @@ pub trait Config: frame_system::Config {
 }
 
 
-// impl RegistrationInfo {
-// 	fn registered_accounts(who: Self::AccountId) -> u32 {
-// 		// const registration: Registration<Balance> = Self::identity(who);
-// 		//ensure!(registration.is_some(), Error<T>::NoRegistration);
-// 		12
-// 	}
-// }
+// Move to Substrate identity module eventually
+pub struct RegistrationImplementation<T: Config>(sp_std::marker::PhantomData<T>);
+
+impl<T: Config> RegistrationInfo for RegistrationImplementation<T> {
+	type AccountId = T::AccountId;
+
+	fn registered_accounts(who: T::AccountId) -> u32 {
+		Module::<T>::total_registered_identities(&who)
+	}
+}
 
 /// Either underlying data blob if it is at most 32 bytes, or a hash of it. If the data is greater
 /// than 32-bytes then it will be truncated when encoding.
@@ -1151,6 +1154,21 @@ impl<T: Config> Module<T> {
 			.into_iter()
 			.filter_map(|a| SuperOf::<T>::get(&a).map(|x| (a, x.1)))
 			.collect()
+	}
+
+	pub fn total_registered_identities(who: &T::AccountId) -> u32{
+		if !IdentityOf::<T>::contains_key(&who) {
+			return 0
+		}
+		let registration = IdentityOf::<T>::get(who);
+		match registration {
+			Some(registration) => {
+				registration.judgements.iter().filter(|j|
+					j.1 == Judgement::KnownGood
+				).count() as u32
+			},
+			None => 0
+		}
 	}
 }
 
