@@ -1004,6 +1004,11 @@ pub trait Currency<AccountId> {
 	/// collapsed to zero if it ever becomes less than `ExistentialDeposit`.
 	fn free_balance(who: &AccountId) -> Self::Balance;
 
+	/// The Locked balance of a given account and asset id
+	///
+	/// This includes tokens locked up for staking
+	fn locked_balance(who: &AccountId, asset_id: AssetId) -> Self::Balance;
+
 	/// Returns `Ok` iff the account is able to make a withdrawal of the given amount
 	/// for the given reason. Basically, it's just a dry-run of `withdraw`.
 	///
