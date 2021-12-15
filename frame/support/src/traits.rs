@@ -2243,10 +2243,11 @@ pub trait ExecuteBlock<Block: BlockT> {
 	fn execute_block(block: Block);
 }
 
+/// An interface to count total registrations of an account
 pub trait RegistrationInfo {
 	type AccountId;
 	/// Registration information for an identity
-	fn registered_accounts(who: Self::AccountId) -> u32;
+	fn registered_identity_count(who: &Self::AccountId) -> u32;
 }
 
 

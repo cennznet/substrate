@@ -146,8 +146,8 @@ pub struct RegistrationImplementation<T: Config>(sp_std::marker::PhantomData<T>)
 impl<T: Config> RegistrationInfo for RegistrationImplementation<T> {
 	type AccountId = T::AccountId;
 
-	fn registered_accounts(who: T::AccountId) -> u32 {
-		Module::<T>::total_registered_identities(&who)
+	fn registered_identity_count(who: &T::AccountId) -> u32 {
+		Module::<T>::total_registered_identities(who)
 	}
 }
 
