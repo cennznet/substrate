@@ -86,7 +86,7 @@ use sp_runtime::traits::{StaticLookup, Zero, AppendZerosInput, Saturating};
 use frame_support::{
 	decl_module, decl_event, decl_storage, ensure, decl_error,
 	dispatch::DispatchResultWithPostInfo,
-	traits::{Currency, ReservableCurrency, OnUnbalanced, Get, BalanceStatus, EnsureOrigin},
+	traits::{Currency, ReservableCurrency, OnUnbalanced, Get, BalanceStatus, EnsureOrigin, RegistrationInfo},
 };
 use frame_system::ensure_signed;
 pub use weights::WeightInfo;
@@ -134,6 +134,17 @@ pub trait Config: frame_system::Config {
 
 	/// Weight information for extrinsics in this pallet.
 	type WeightInfo: WeightInfo;
+}
+
+// Move to Substrate identity module eventually
+pub struct RegistrationImplementation<T: Config>(sp_std::marker::PhantomData<T>);
+
+impl<T: Config> RegistrationInfo for RegistrationImplementation<T> {
+	type AccountId = T::AccountId;
+
+	fn registered_identity_count(who: &T::AccountId) -> u32 {
+		Module::<T>::total_registered_identities(who)
+	}
 }
 
 /// Either underlying data blob if it is at most 32 bytes, or a hash of it. If the data is greater
@@ -1139,6 +1150,21 @@ impl<T: Config> Module<T> {
 			.into_iter()
 			.filter_map(|a| SuperOf::<T>::get(&a).map(|x| (a, x.1)))
 			.collect()
+	}
+
+	pub fn total_registered_identities(who: &T::AccountId) -> u32{
+		if !IdentityOf::<T>::contains_key(&who) {
+			return 0
+		}
+		let registration = IdentityOf::<T>::get(who);
+		match registration {
+			Some(registration) => {
+				registration.judgements.iter().filter(|j|
+					j.1 == Judgement::KnownGood
+				).count() as u32
+			},
+			None => 0
+		}
 	}
 }
 

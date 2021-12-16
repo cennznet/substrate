@@ -26,9 +26,9 @@ use sp_runtime::{
 	RuntimeAppPublic, RuntimeDebug, BoundToRuntimeAppPublic,
 	ConsensusEngineId, DispatchResult, DispatchError,
 	traits::{
-	MaybeSerializeDeserialize, AtLeast32Bit, Saturating, TrailingZeroInput, Bounded, Zero,
-	BadOrigin, Block as BlockT, AtLeast32BitUnsigned, Convert, UniqueSaturatedFrom, UniqueSaturatedInto,
-	SaturatedConversion, StoredMapError,
+		MaybeSerializeDeserialize, AtLeast32Bit, Saturating, TrailingZeroInput, Bounded, Zero,
+		BadOrigin, Block as BlockT, AtLeast32BitUnsigned, Convert, UniqueSaturatedFrom, UniqueSaturatedInto,
+		SaturatedConversion, StoredMapError,
 	},
 };
 use sp_staking::SessionIndex;
@@ -944,7 +944,7 @@ impl<
 pub trait Currency<AccountId> {
 	/// The balance of an account.
 	type Balance: AtLeast32BitUnsigned + FullCodec + Copy + MaybeSerializeDeserialize + Debug +
-		Default;
+	Default;
 
 	/// The opaque token type for an imbalance. This is returned by unbalanced operations
 	/// and must be dealt with. It may be dropped but cannot be cloned.
@@ -2196,7 +2196,7 @@ impl sp_std::cmp::PartialOrd for PalletVersion {
 				self.minor
 					.cmp(&other.minor)
 					.then_with(|| self.patch.cmp(&other.patch)
-			));
+					));
 
 		Some(res)
 	}
@@ -2241,6 +2241,13 @@ pub trait ExecuteBlock<Block: BlockT> {
 	///
 	/// Panics when an extrinsics panics or the resulting header doesn't match the expected header.
 	fn execute_block(block: Block);
+}
+
+/// An interface to count total registrations of an account
+pub trait RegistrationInfo {
+	type AccountId;
+	/// Registration information for an identity
+	fn registered_identity_count(who: &Self::AccountId) -> u32;
 }
 
 /// A trait which is called when the timestamp is set in the runtime.
