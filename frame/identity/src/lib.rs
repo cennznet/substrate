@@ -1152,7 +1152,7 @@ impl<T: Config> Module<T> {
 			.collect()
 	}
 
-	pub fn total_registered_identities(who: &T::AccountId) -> u32{
+	pub fn total_registered_identities(who: &T::AccountId) -> u32 {
 		if !IdentityOf::<T>::contains_key(&who) {
 			return 0
 		}
