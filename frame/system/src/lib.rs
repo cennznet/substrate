@@ -85,7 +85,7 @@ use frame_support::{
 	dispatch::{DispatchResult, DispatchResultWithPostInfo},
 	storage,
 	traits::{
-		Contains, EnsureOrigin, Get, HandleLifetime, OnKilledAccount, OnNewAccount, OriginTrait,
+		Contains, EnsureOrigin, Get, HandleLifetime, OnKilledAccount, OnNewAccount, OnNFTTransfer, OriginTrait,
 		PalletInfo, SortedMembers, StoredMap,
 	},
 	weights::{
@@ -287,6 +287,9 @@ pub mod pallet {
 		///
 		/// All resources should be cleaned up associated with the given account.
 		type OnKilledAccount: OnKilledAccount<Self::AccountId>;
+
+		/// Handler for when an NFT has been transferred
+		type OnNFTTransfer: OnNFTTransfer;
 
 		type SystemWeightInfo: WeightInfo;
 
@@ -1506,6 +1509,12 @@ impl<T: Config> Pallet<T> {
 	fn on_killed_account(who: T::AccountId) {
 		T::OnKilledAccount::on_killed_account(&who);
 		Self::deposit_event(Event::KilledAccount { account: who });
+	}
+
+	/// Do anything that needs to be done after an account has been killed.
+	fn on_nft_transfer(token_id: (u32, u32, u32)) {
+		T::OnNFTTransfer::on_nft_transfer(&token_id);
+		Self::deposit_event(Event::NftTransferred { token_id });
 	}
 
 	/// Determine whether or not it is possible to update the code.
