@@ -167,14 +167,6 @@ pub trait OnKilledAccount<AccountId> {
 	fn on_killed_account(who: &AccountId);
 }
 
-/// The nft with the given token_id was transferred.
-#[impl_trait_for_tuples::impl_for_tuples(30)]
-pub trait OnNFTTransfer {
-	/// The nft with the given token_id was transferred.
-	fn on_nft_transfer(token_id: &(u32, u32, u32));
-}
-
-
 /// A simple, generic one-parameter event notifier/handler.
 pub trait HandleLifetime<T> {
 	/// An account was created.
