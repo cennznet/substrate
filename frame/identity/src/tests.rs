@@ -138,7 +138,6 @@ pub fn new_test_ext() -> sp_io::TestExternalities {
 
 fn ten() -> IdentityInfo {
 	IdentityInfo {
-		display: Data::Raw(b"ten".to_vec()),
 		legal: Data::Raw(b"The Right Ordinal Ten, Esq.".to_vec()),
 		.. Default::default()
 	}
@@ -146,13 +145,14 @@ fn ten() -> IdentityInfo {
 
 fn twenty() -> IdentityInfo {
 	IdentityInfo {
-		display: Data::Raw(b"twenty".to_vec()),
 		legal: Data::Raw(b"The Right Ordinal Twenty, Esq.".to_vec()),
 		.. Default::default()
 	}
 }
 
 #[test]
+#[ignore]
+// Sub accounts disabled
 fn editing_subaccounts_should_work() {
 	new_test_ext().execute_with(|| {
 		let data = |x| Data::Raw(vec![x; 1]);
@@ -197,6 +197,8 @@ fn editing_subaccounts_should_work() {
 }
 
 #[test]
+#[ignore]
+// Sub accounts disabled
 fn resolving_subaccount_ownership_works() {
 	new_test_ext().execute_with(|| {
 		let data = |x| Data::Raw(vec![x; 1]);
@@ -237,7 +239,7 @@ fn adding_registrar_should_work() {
 	new_test_ext().execute_with(|| {
 		assert_ok!(Identity::add_registrar(Origin::signed(1), 3));
 		assert_ok!(Identity::set_fee(Origin::signed(3), 0, 10));
-		let fields = IdentityFields(IdentityField::Display | IdentityField::Legal);
+		let fields = IdentityFields(IdentityField::Web | IdentityField::Legal);
 		assert_ok!(Identity::set_fields(Origin::signed(3), 0, fields));
 		assert_eq!(Identity::registrars(), vec![
 			Some(RegistrarInfo { account: 3, fee: 10, fields })
@@ -334,6 +336,8 @@ fn killing_slashing_should_work() {
 }
 
 #[test]
+#[ignore]
+// Sub accounts disabled
 fn setting_subaccounts_should_work() {
 	new_test_ext().execute_with(|| {
 		let mut subs = vec![(20, Data::Raw(vec![40; 1]))];
@@ -375,6 +379,8 @@ fn setting_subaccounts_should_work() {
 }
 
 #[test]
+#[ignore]
+// Sub accounts disabled
 fn clearing_account_should_remove_subaccounts_and_refund() {
 	new_test_ext().execute_with(|| {
 		assert_ok!(Identity::set_identity(Origin::signed(10), ten()));
@@ -386,6 +392,8 @@ fn clearing_account_should_remove_subaccounts_and_refund() {
 }
 
 #[test]
+#[ignore]
+// Sub accounts disabled
 fn killing_account_should_remove_subaccounts_and_not_refund() {
 	new_test_ext().execute_with(|| {
 		assert_ok!(Identity::set_identity(Origin::signed(10), ten()));
