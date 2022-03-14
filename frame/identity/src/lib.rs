@@ -78,7 +78,7 @@ mod tests;
 mod types;
 pub mod weights;
 
-use frame_support::traits::{BalanceStatus, Currency, OnUnbalanced, ReservableCurrency};
+use frame_support::traits::{BalanceStatus, Currency, OnUnbalanced, ReservableCurrency, RegistrationInfo};
 use sp_runtime::traits::{AppendZerosInput, Saturating, StaticLookup, Zero};
 use sp_std::prelude::*;
 pub use weights::WeightInfo;
@@ -148,6 +148,16 @@ pub mod pallet {
 
 		/// Weight information for extrinsics in this pallet.
 		type WeightInfo: WeightInfo;
+	}
+
+	pub struct RegistrationImplementation<T: Config>(sp_std::marker::PhantomData<T>);
+
+	impl<T: Config> RegistrationInfo for RegistrationImplementation<T> {
+		type AccountId = T::AccountId;
+
+		fn registered_identity_count(who: &T::AccountId) -> u32 {
+			Module::<T>::total_registered_identities(who)
+		}
 	}
 
 	#[pallet::pallet]
@@ -235,6 +245,8 @@ pub mod pallet {
 		NotSub,
 		/// Sub-account isn't owned by sender.
 		NotOwned,
+		/// Sub-accounts not enabled
+		SubNotEnabled,
 	}
 
 	#[pallet::event]
@@ -405,6 +417,7 @@ pub mod pallet {
 			origin: OriginFor<T>,
 			subs: Vec<(T::AccountId, Data)>,
 		) -> DispatchResultWithPostInfo {
+			ensure!(false, Error::<T>::SubNotEnabled);
 			let sender = ensure_signed(origin)?;
 			ensure!(<IdentityOf<T>>::contains_key(&sender), Error::<T>::NotFound);
 			ensure!(
@@ -866,6 +879,7 @@ pub mod pallet {
 			sub: <T::Lookup as StaticLookup>::Source,
 			data: Data,
 		) -> DispatchResult {
+			ensure!(false, Error::<T>::SubNotEnabled);
 			let sender = ensure_signed(origin)?;
 			let sub = T::Lookup::lookup(sub)?;
 			ensure!(IdentityOf::<T>::contains_key(&sender), Error::<T>::NoIdentity);
@@ -901,6 +915,7 @@ pub mod pallet {
 			sub: <T::Lookup as StaticLookup>::Source,
 			data: Data,
 		) -> DispatchResult {
+			ensure!(false, Error::<T>::SubNotEnabled);
 			let sender = ensure_signed(origin)?;
 			let sub = T::Lookup::lookup(sub)?;
 			ensure!(IdentityOf::<T>::contains_key(&sender), Error::<T>::NoIdentity);
@@ -921,6 +936,7 @@ pub mod pallet {
 			origin: OriginFor<T>,
 			sub: <T::Lookup as StaticLookup>::Source,
 		) -> DispatchResult {
+			ensure!(false, Error::<T>::SubNotEnabled);
 			let sender = ensure_signed(origin)?;
 			ensure!(IdentityOf::<T>::contains_key(&sender), Error::<T>::NoIdentity);
 			let sub = T::Lookup::lookup(sub)?;
@@ -950,6 +966,7 @@ pub mod pallet {
 		/// controller of an account is maliciously registered as a sub-account.
 		#[pallet::weight(T::WeightInfo::quit_sub(T::MaxSubAccounts::get()))]
 		pub fn quit_sub(origin: OriginFor<T>) -> DispatchResult {
+			ensure!(false, Error::<T>::SubNotEnabled);
 			let sender = ensure_signed(origin)?;
 			let (sup, _) = SuperOf::<T>::take(&sender).ok_or(Error::<T>::NotSub)?;
 			SubsOf::<T>::mutate(&sup, |(ref mut subs_deposit, ref mut sub_ids)| {
@@ -977,5 +994,20 @@ impl<T: Config> Pallet<T> {
 			.into_iter()
 			.filter_map(|a| SuperOf::<T>::get(&a).map(|x| (a, x.1)))
 			.collect()
+	}
+	/// Count total registered identities of an account
+	pub fn total_registered_identities(who: &T::AccountId) -> u32 {
+		if !IdentityOf::<T>::contains_key(&who) {
+			return 0
+		}
+		let registration = IdentityOf::<T>::get(who);
+		match registration {
+			Some(registration) => {
+				registration.judgements.iter().filter(|j|
+					j.1 == Judgement::KnownGood
+				).count() as u32
+			},
+			None => 0
+		}
 	}
 }

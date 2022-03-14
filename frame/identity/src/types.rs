@@ -233,10 +233,10 @@ impl<Balance: Encode + Decode + MaxEncodedLen + Copy + Clone + Debug + Eq + Part
 #[repr(u64)]
 #[derive(Clone, Copy, PartialEq, Eq, BitFlags, RuntimeDebug, TypeInfo)]
 pub enum IdentityField {
-	Display = 0b0000000000000000000000000000000000000000000000000000000000000001,
+	// Display = 0b0000000000000000000000000000000000000000000000000000000000000001,
 	Legal = 0b0000000000000000000000000000000000000000000000000000000000000010,
 	Web = 0b0000000000000000000000000000000000000000000000000000000000000100,
-	Riot = 0b0000000000000000000000000000000000000000000000000000000000001000,
+	Discord = 0b0000000000000000000000000000000000000000000000000000000000001000,
 	Email = 0b0000000000000000000000000000000000000000000000000000000000010000,
 	PgpFingerprint = 0b0000000000000000000000000000000000000000000000000000000000100000,
 	Image = 0b0000000000000000000000000000000000000000000000000000000001000000,
@@ -296,7 +296,7 @@ pub struct IdentityInfo<FieldLimit: Get<u32>> {
 	/// reasonable context.
 	///
 	/// Stored as UTF-8.
-	pub display: Data,
+	// pub display: Data,
 
 	/// The full legal name in the local jurisdiction of the entity. This might be a bit
 	/// long-winded.
@@ -311,10 +311,10 @@ pub struct IdentityInfo<FieldLimit: Get<u32>> {
 	/// Stored as UTF-8.
 	pub web: Data,
 
-	/// The Riot/Matrix handle held by the controller of the account.
+	/// The Discord handle held by the controller of the account.
 	///
 	/// Stored as UTF-8.
-	pub riot: Data,
+	pub discord: Data,
 
 	/// The email address of the controller of the account.
 	///

@@ -56,7 +56,7 @@ pub use misc::{
 	EstimateCallFee, ExecuteBlock, ExtrinsicCall, Get, GetBacking, GetDefault, HandleLifetime,
 	IsSubType, IsType, Len, OffchainWorker, OnKilledAccount, OnNewAccount, PreimageProvider,
 	PreimageRecipient, PrivilegeCmp, SameOrOther, Time, TryCollect, TryDrop, UnixTime,
-	WrapperKeepOpaque, WrapperOpaque,
+	WrapperKeepOpaque, WrapperOpaque, RegistrationInfo
 };
 
 mod stored_map;
