@@ -225,7 +225,11 @@ pub trait CliConfiguration<DCV: DefaultConfigurationValues = ()>: Sized {
 			Role::Light => "light",
 			Role::Full | Role::Authority => "full",
 		};
-		let rocksdb_path = base_path.join("db").join(role_dir);
+		// support role-type-migrated dbs and pre-role type
+		let mut rocksdb_path = base_path.join("db").join(role_dir);
+		if !rocksdb_path.exists() {
+			rocksdb_path = base_path.join("db");
+		}
 		let paritydb_path = base_path.join("paritydb").join(role_dir);
 		Ok(match database {
 			Database::RocksDb => DatabaseSource::RocksDb { path: rocksdb_path, cache_size },
