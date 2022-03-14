@@ -131,7 +131,6 @@ pub fn new_test_ext() -> sp_io::TestExternalities {
 
 fn ten() -> IdentityInfo<MaxAdditionalFields> {
 	IdentityInfo {
-		display: Data::Raw(b"ten".to_vec().try_into().unwrap()),
 		legal: Data::Raw(b"The Right Ordinal Ten, Esq.".to_vec().try_into().unwrap()),
 		..Default::default()
 	}
@@ -139,13 +138,14 @@ fn ten() -> IdentityInfo<MaxAdditionalFields> {
 
 fn twenty() -> IdentityInfo<MaxAdditionalFields> {
 	IdentityInfo {
-		display: Data::Raw(b"twenty".to_vec().try_into().unwrap()),
 		legal: Data::Raw(b"The Right Ordinal Twenty, Esq.".to_vec().try_into().unwrap()),
 		..Default::default()
 	}
 }
 
 #[test]
+#[ignore]
+// Sub accounts disabled
 fn editing_subaccounts_should_work() {
 	new_test_ext().execute_with(|| {
 		let data = |x| Data::Raw(vec![x; 1].try_into().unwrap());
@@ -193,6 +193,8 @@ fn editing_subaccounts_should_work() {
 }
 
 #[test]
+#[ignore]
+// Sub accounts disabled
 fn resolving_subaccount_ownership_works() {
 	new_test_ext().execute_with(|| {
 		let data = |x| Data::Raw(vec![x; 1].try_into().unwrap());
@@ -330,6 +332,8 @@ fn killing_slashing_should_work() {
 }
 
 #[test]
+#[ignore]
+// Sub accounts disabled
 fn setting_subaccounts_should_work() {
 	new_test_ext().execute_with(|| {
 		let mut subs = vec![(20, Data::Raw(vec![40; 1].try_into().unwrap()))];
@@ -374,6 +378,8 @@ fn setting_subaccounts_should_work() {
 }
 
 #[test]
+#[ignore]
+// Sub accounts disabled
 fn clearing_account_should_remove_subaccounts_and_refund() {
 	new_test_ext().execute_with(|| {
 		assert_ok!(Identity::set_identity(Origin::signed(10), Box::new(ten())));
@@ -388,6 +394,8 @@ fn clearing_account_should_remove_subaccounts_and_refund() {
 }
 
 #[test]
+#[ignore]
+// Sub accounts disabled
 fn killing_account_should_remove_subaccounts_and_not_refund() {
 	new_test_ext().execute_with(|| {
 		assert_ok!(Identity::set_identity(Origin::signed(10), Box::new(ten())));
