@@ -950,6 +950,13 @@ impl<Hash> PreimageRecipient<Hash> for () {
 	fn unnote_preimage(_: &Hash) {}
 }
 
+/// An interface to count total registrations of an account
+pub trait RegistrationInfo {
+	type AccountId;
+	/// Registration information for an identity
+	fn registered_identity_count(who: &Self::AccountId) -> u32;
+}
+
 #[cfg(test)]
 mod test {
 	use super::*;

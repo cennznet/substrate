@@ -373,39 +373,49 @@ fn maybe_migrate_to_type_subdir<Block: BlockT>(
 	source: &DatabaseSource,
 	db_type: DatabaseType,
 ) -> io::Result<()> {
-	if let Some(p) = source.path() {
-		let mut basedir = p.to_path_buf();
-		basedir.pop();
-
-		// Do we have to migrate to a database-type-based subdirectory layout:
-		// See if there's a file identifying a rocksdb or paritydb folder in the parent dir and
-		// the target path ends in a role specific directory
-		if (basedir.join("db_version").exists() || basedir.join("metadata").exists()) &&
-			(p.ends_with(DatabaseType::Full.as_str()))
-		{
-			// Try to open the database to check if the current `DatabaseType` matches the type of
-			// database stored in the target directory and close the database on success.
-			let mut old_source = source.clone();
-			old_source.set_path(&basedir);
-			open_database_at::<Block>(&old_source, db_type)
-				.map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
-
-			info!(
-				"Migrating database to a database-type-based subdirectory: '{:?}' -> '{:?}'",
-				basedir,
-				basedir.join(db_type.as_str())
-			);
-			let mut tmp_dir = basedir.clone();
-			tmp_dir.pop();
-			tmp_dir.push("tmp");
-
-			fs::rename(&basedir, &tmp_dir)?;
-			fs::create_dir_all(&p)?;
-			fs::rename(tmp_dir, &p)?;
-		}
-	}
-
+	log::warn!(
+		target: "db",
+		"db location not migrated: https://github.com/cennznet/cennznet/issues/598"
+	);
 	Ok(())
+	// TODO: https://github.com/cennznet/cennznet/issues/598
+	// this migration can be very slow depending on the node storage config
+	// it's not important at this stage so can migrate later
+	// context: https://github.com/paritytech/polkadot/pull/2923
+	//
+	// if let Some(p) = source.path() {
+	// 	let mut basedir = p.to_path_buf();
+	// 	basedir.pop();
+
+	// 	// Do we have to migrate to a database-type-based subdirectory layout:
+	// 	// See if there's a file identifying a rocksdb or paritydb folder in the parent dir and
+	// 	// the target path ends in a role specific directory
+	// 	if (basedir.join("db_version").exists() || basedir.join("metadata").exists()) &&
+	// 		(p.ends_with(DatabaseType::Full.as_str()))
+	// 	{
+	// 		// Try to open the database to check if the current `DatabaseType` matches the type of
+	// 		// database stored in the target directory and close the database on success.
+	// 		let mut old_source = source.clone();
+	// 		old_source.set_path(&basedir);
+	// 		open_database_at::<Block>(&old_source, db_type)
+	// 			.map_err(|e| io::Error::new(io::ErrorKind::InvalidData, e))?;
+
+	// 		info!(
+	// 			"Migrating database to a database-type-based subdirectory: '{:?}' -> '{:?}'",
+	// 			basedir,
+	// 			basedir.join(db_type.as_str())
+	// 		);
+	// 		let mut tmp_dir = basedir.clone();
+	// 		tmp_dir.pop();
+	// 		tmp_dir.push("tmp");
+
+	// 		fs::rename(&basedir, &tmp_dir)?;
+	// 		fs::create_dir_all(&p)?;
+	// 		fs::rename(tmp_dir, &p)?;
+	// 	}
+	// }
+
+	// Ok(())
 }
 
 /// Read database column entry for the given block.
